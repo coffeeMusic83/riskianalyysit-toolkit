@@ -1,29 +1,29 @@
-# Riskianalyysityökalut — oppimisprojekti
+# Risk Analysis Toolkit — learning project
 
-Portfolio-/harjoitteluprojekti, joka demonstroi tekniikoita, joita
-käytetään ihmiskaupan torjuntaan tähtäävissä työkaluissa. Kaikki data
-on synteettistä (keksittyä) — projektissa ei käsitellä eikä kerätä
-oikeita ilmoituksia, henkilötietoja tai kuvia.
+A portfolio/practice project that demonstrates techniques used in tools
+that fight human trafficking. All data is synthetic (made up) — the
+project does not process or collect real listings, personal data or
+images.
 
-## Miksi synteettinen data?
+## Why synthetic data?
 
-Oikean tiedon kerääminen ja käsittely tällä alueella vaatii yhteistyötä
-asiantuntijaorganisaatioiden ja viranomaisten kanssa — yksittäisen
-kehittäjän ei tule kaapia tai tallentaa oikeita ilmoituksia tai kuvia.
-Tämä projekti opettaa tekniikkaa, jota tarvitaan tämänkaltaisissa tehtävissä ja projekteissa.
+Collecting and processing real data in this field requires cooperation
+with expert organisations and authorities — an individual developer
+should not scrape or store real listings or images. This project
+teaches the techniques needed in tasks and projects like these.
 
-## Moduulit
+## Modules
 
-| Tiedosto | Mitä opettaa |
+| File | What it teaches |
 |---|---|
-| `synthetic_data.py` | Harjoitusdatan generointi (Faker) |
-| `data_loader.py` | Datan lataamisen rajapinta — erottaa datalähteen analyysilogiikasta, ks. alla "Oikean datan käyttöönotto" |
-| `risk_classifier.py` | Tekstiluokittelu: TF-IDF + logistinen regressio, mallin selitettävyys |
-| `image_dedup.py` | Kuvien perceptual hashing -pohjainen duplikaattitunnistus |
-| `network_analysis.py` | Graafipohjainen entiteettien klusterointi (networkx) |
-| `dashboard.py` | Kaiken kokoava Streamlit-käyttöliittymä |
+| `synthetic_data.py` | Generating practice data (Faker) |
+| `data_loader.py` | Data loading interface — separates the data source from the analysis logic, see "Using real data" below |
+| `risk_classifier.py` | Text classification: TF-IDF + logistic regression, model explainability |
+| `image_dedup.py` | Duplicate image detection based on perceptual hashing |
+| `network_analysis.py` | Graph-based entity clustering (networkx) |
+| `dashboard.py` | Streamlit user interface that brings everything together |
 
-## Asennus (GitHubista)
+## Installation (from GitHub)
 
 ```bash
 git clone https://github.com/coffeeMusic83/rikianalyysit-toolkit.git
@@ -33,83 +33,83 @@ source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Käyttö
+## Usage
 
 ```bash
-python synthetic_data.py       # luo synthetic_listings.csv
-python risk_classifier.py      # kouluttaa ja testaa mallin
-python network_analysis.py     # löytää klustereita, piirtää verkoston
-python image_dedup.py sample_images   # kuvatunnistus
+python synthetic_data.py       # creates synthetic_listings.csv
+python risk_classifier.py      # trains and tests the model
+python network_analysis.py     # finds clusters, draws the network
+python image_dedup.py sample_images   # image matching
 
-streamlit run dashboard.py     # koko demo yhdessä näkymässä
+streamlit run dashboard.py     # the whole demo in one view
 ```
 
-## Seuraavat askeleet — oikeaan työhön mukaan
+## Next steps — joining real work
 
-Kun tekniikka on hallussa, tehokkain tapa auttaa oikeasti on liittyä
-olemassa oleviin hankkeisiin, joilla on jo pääsy oikeaan dataan ja
-yhteydet viranomaisiin:
+Once the techniques are mastered, the most effective way to really help
+is to join existing initiatives that already have access to real data
+and connections to the authorities:
 
-- Tech Against Trafficking – teknologia-alan koalitio
-- Thorn – lastensuojelu- ja anti-trafficking-teknologia, Spotlight-työkalu
-- Marinus Analytics (Traffic Jam) – kaupallinen esimerkki alan teknologiasta
-- DataKind – yhdistää data-osaajia järjestöihin ("data for good")
-- Kansalliset ihmiskaupan uhrien auttamisjärjestelmät ja poliisin vihjepalvelut
+- Tech Against Trafficking – a technology industry coalition
+- Thorn – child protection and anti-trafficking technology, the Spotlight tool
+- Marinus Analytics (Traffic Jam) – a commercial example of technology in this field
+- DataKind – connects data experts with non-profits ("data for good")
+- National assistance systems for victims of human trafficking and police tip lines
 
-Suomessa epäilyistä voi ilmoittaa myös suoraan poliisille tai
-Ihmiskaupan uhrien auttamisjärjestelmälle.
+In Finland, suspicions can also be reported directly to the police or
+to the Assistance System for Victims of Human Trafficking.
 
-## Oikean datan käyttöönotto
+## Using real data
 
-Oikean datan käyttö vaatii aina asianmukaisen käsittelyperusteen (GDPR),
-useimmiten viranomaisen tai järjestön kanssa tehdyn yhteistyön/luvan.
-Tämä repositorio ei sisällä eikä tarjoa mitään verkkokaavinta- tai
-datankeräyslogiikkaa — se olettaa, että data on jo laillisesti
-kerätty ja saatavilla.
+Using real data always requires a proper legal basis for processing (GDPR),
+usually cooperation with or permission from an authority or organisation.
+This repository does not contain or provide any web scraping or
+data collection logic — it assumes that the data has already been
+collected lawfully and is available.
 
-**Mikä koodissa muuttuu, kun data on saatavilla:**
+**What changes in the code when data is available:**
 
-Kaikki datan lataus on eristetty tiedostoon `data_loader.py`.
-Muuta analyysikoodia (`risk_classifier.py`, `network_analysis.py`,
-`image_dedup.py`, `dashboard.py`) ei tarvitse koskea, kunhan
-uusi data noudattaa samaa muotoa (schema on dokumentoitu
-`data_loader.py`:n alussa: sarakkeet `id`, `text`, valinnaisesti
+All data loading is isolated in `data_loader.py`.
+The rest of the analysis code (`risk_classifier.py`, `network_analysis.py`,
+`image_dedup.py`, `dashboard.py`) does not need to change, as long as
+the new data follows the same format (the schema is documented at the
+start of `data_loader.py`: columns `id`, `text`, optionally
 `phone`, `email`, `label`).
 
-Vaihtoehto A — data on jo CSV-tiedostona (esim. viety organisaation
-omasta järjestelmästä):
+Option A — the data is already a CSV file (e.g. exported from the
+organisation's own system):
 ```python
 from data_loader import load_from_csv
-df = load_from_csv("polku/oikeaan_dataan.csv")
+df = load_from_csv("path/to/real_data.csv")
 ```
 
-Vaihtoehto B — data haetaan organisaation sisäisestä, luvanvaraisesta
-API:sta: käytä `data_loader.py`:n `load_from_internal_api()`-funktiota
-mallipohjana ja mukauta se kyseisen organisaation API:n mukaiseksi.
-API-avain luetaan aina ympäristömuuttujasta, ei koskaan kovakoodata
-tiedostoon.
+Option B — the data is fetched from the organisation's internal, access-controlled
+API: use the `load_from_internal_api()` function in `data_loader.py`
+as a template and adapt it to that organisation's API.
+The API key is always read from an environment variable, never hard-coded
+in a file.
 
-`dashboard.py`:ssä rivi
+In `dashboard.py`, the line
 ```python
 st.session_state.df = generate_listings(300)
 ```
-korvataan tällöin
+is then replaced with
 ```python
-st.session_state.df = load_from_csv("polku/oikeaan_dataan.csv")
+st.session_state.df = load_from_csv("path/to/real_data.csv")
 ```
 
-Lisäksi ennen tuotantokäyttöä:
-- Kouluta `risk_classifier.py`:n malli uudelleen asiantuntijoiden
-  validoimalla datalla — synteettisellä datalla koulutettu malli ei
-  ole tarkka oikeaan käyttöön
-- Lisää ilmoituskanava, joka ohjaa löydökset suojatusti asiantuntijan
-  arvioitavaksi (tämä demo vain näyttää tulokset dashboardilla, ei
-  raportoi mihinkään)
-- Varmista tietoturva (pääsynhallinta, salaus levossa/siirrossa) ennen
-  kuin mitään henkilötietoja tallennetaan
+Before production use, also:
+- Retrain the `risk_classifier.py` model on data validated by
+  experts — a model trained on synthetic data is not
+  accurate enough for real use
+- Add a reporting channel that securely routes findings to an expert
+  for review (this demo only shows the results on the dashboard and
+  does not report anywhere)
+- Ensure security (access control, encryption at rest and in transit) before
+  any personal data is stored
 
-## Eettinen huomio
+## Ethical note
 
-Tämäntyyppiset mallit voivat tuottaa vääriä positiivisia ja negatiivisia
-tuloksia. Oikeassa käytössä tulokset eivät koskaan saa olla ainoa
-päätöksentekoperuste — ne ohjataan aina asiantuntijoiden arvioitavaksi.
+Models like these can produce false positives and false negatives.
+In real use, the results must never be the only basis for
+decisions — they are always passed on to experts for review.
