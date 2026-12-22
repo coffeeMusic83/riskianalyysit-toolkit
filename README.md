@@ -26,8 +26,8 @@ teaches the techniques needed in tasks and projects like these.
 ## Installation (from GitHub)
 
 ```bash
-git clone https://github.com/coffeeMusic83/rikianalyysit-toolkit.git
-cd rikianalyysit-toolkit
+git clone https://github.com/coffeeMusic83/riskianalyysit-toolkit.git
+cd riskianalyysit-toolkit
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
